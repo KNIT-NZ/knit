@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   description: SITE_DESCRIPTION,
   title: {
-    default: "knit · Towards a digital-first New Zealand Government",
+    default: `knit · ${SITE_DESCRIPTION}`,
     template: "knit · %s",
   },
 };

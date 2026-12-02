@@ -34,7 +34,15 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Report full dependency audit
+        if: always()
+        continue-on-error: true
+        run: npm audit --audit-level=low
       - name: Generate Next.js route types
         run: ./node_modules/.bin/next typegen
       - name: TypeScript check
         run: ./node_modules/.bin/tsc --noEmit
+      - name: ESLint
+        run: npm run lint -- --max-warnings=0

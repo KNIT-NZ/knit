@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ProgressBar, { ProgressPart } from "@/components/ProgressBar";
 
@@ -29,12 +30,13 @@ export default function TopBar({
       <div className="topBarInner">
         <div className="topBarLeft">
           <Link href="/" className="brand brandDesktop" aria-label="KNIT home">
-            <img
+            <Image
               src={logoSrc}
               alt={logoAlt}
               width={1623}
               height={614}
               className="brandLogo"
+              unoptimized
               decoding="async"
               fetchPriority="high"
             />
@@ -42,12 +44,13 @@ export default function TopBar({
 
           {isReadingBar ? (
             <Link href="/" className="brand brandMobile" aria-label="KNIT home">
-              <img
+              <Image
                 src={mobileLogoSrc}
                 alt={mobileLogoAlt}
                 width={512}
                 height={512}
                 className="brandLogoSquare"
+                unoptimized
                 decoding="async"
                 fetchPriority="high"
               />

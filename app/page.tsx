@@ -4,7 +4,10 @@ import TopBar from "@/components/TopBar";
 import { manifest } from "@/content/manifest";
 import { pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 
-export const metadata = pageMetadata("Independent civic technology and research", SITE_DESCRIPTION, "/");
+export const metadata = {
+  ...pageMetadata(SITE_DESCRIPTION, SITE_DESCRIPTION, "/"),
+  title: { absolute: `knit · ${SITE_DESCRIPTION}` },
+};
 
 const homeSidebarLinks = [
   {
