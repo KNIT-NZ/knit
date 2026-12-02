@@ -12,7 +12,7 @@ export default function InstitutionalFooter() {
             <Link href="/" className="institutionalFooterBrand" aria-label="KNIT home">
               <Image src="/logo-horizontal.png" alt="KNIT" width={1623} height={614} unoptimized className="institutionalFooterLogo" />
             </Link>
-            <p>Independent civic technology and research.<br />Aotearoa New Zealand.</p>
+            <p>Independent civic technology and research<br />from Aotearoa New Zealand.</p>
           </div>
           <nav aria-label="Footer navigation" className="institutionalFooterNav">
             <Link href="/projects">Projects</Link>
