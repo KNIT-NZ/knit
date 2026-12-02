@@ -66,9 +66,18 @@ export function publicationDoiUrl(publication: Publication): string {
 }
 
 export function publicationHref(publication: Publication): string {
-  return `/publications#${publication.slug}`;
+  return `/publications/${publication.slug}`;
 }
 
 export function publicationsForProject(href: string): Publication[] {
   return publications.filter((publication) => publication.project.href === href);
+}
+
+export function publicationTitle(publication: Publication): string {
+  return `${publication.identifier} · ${publication.title}`;
+}
+
+export function publicationCitation(publication: Publication): string {
+  const authors = publication.authors.map((author) => author.name).join("; ");
+  return `${authors} (${publication.datePublished.slice(0, 4)}). ${publicationTitle(publication)} (Version ${publication.version}). KNIT. ${publicationDoiUrl(publication)}`;
 }

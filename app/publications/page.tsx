@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { pageMetadata, jsonLd } from "@/lib/site";
+import { publicationStructuredData } from "@/lib/publication-metadata";
 import { ArrowUpRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import InstitutionalNav from "@/components/InstitutionalNav";
@@ -9,11 +11,7 @@ import {
 
 const description = "Research, specifications and technical reports from KNIT. Read and contribute through the public repositories, and cite archived versions using their DOIs.";
 
-export const metadata: Metadata = {
-  title: "Publications",
-  description,
-  alternates: { canonical: "https://www.knit.nz/publications" },
-};
+export const metadata = pageMetadata("Publications", description, "/publications");
 
 function PublicationCard({ publication }: { publication: Publication }) {
   const doiUrl = publicationDoiUrl(publication);
@@ -22,10 +20,10 @@ function PublicationCard({ publication }: { publication: Publication }) {
       <div className="projectPageCard">
         <div className="publicationEyebrow">{publication.identifier} · {publication.status}</div>
         <div className="projectPageCardTop">
-          <h3><a className="projectPageCardTitleLink" href={publication.versionedTextUrl}>{publication.title}</a></h3>
-          <a href={publication.versionedTextUrl} className="projectPageCardIconLink" aria-label={`Read ${publication.title} on GitHub`}>
+          <h3><Link className="projectPageCardTitleLink" href={publicationHref(publication)}>{publication.title}</Link></h3>
+          <Link href={publicationHref(publication)} className="projectPageCardIconLink" aria-label={`Publication details for ${publication.title}`}>
             <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
         <div className="publicationByline">
           {publication.authors.map((author, index) => (
@@ -69,25 +67,7 @@ export default function PublicationsPage() {
     itemListElement: ordered.map((publication, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "TechArticle",
-        "@id": publicationDoiUrl(publication),
-        headline: `${publication.identifier} · ${publication.title}`,
-        description: publication.summary,
-        identifier: publication.doi,
-        version: publication.version,
-        datePublished: publication.datePublished,
-        creativeWorkStatus: publication.status,
-        author: publication.authors.map((author) => ({
-          "@type": "Person", name: author.name,
-          affiliation: { "@type": "Organization", name: author.affiliation },
-          ...(author.orcid ? { sameAs: `https://orcid.org/${author.orcid}` } : {}),
-        })),
-        isPartOf: { "@type": "CreativeWorkSeries", name: publication.series },
-        license: publication.licence.url,
-        url: publicationDoiUrl(publication),
-        mainEntityOfPage: `https://www.knit.nz${publicationHref(publication)}`,
-      },
+      item: publicationStructuredData(publication),
     })),
   };
   return (
@@ -101,7 +81,7 @@ export default function PublicationsPage() {
             Our research, specifications and technical reports develop the intellectual foundations of KNIT’s work. We publish to invite scrutiny, enable independent implementation and contribute to the development of democratic infrastructure.
           </p>
           <p className="publicationIntroduction">
-            Read and contribute through the public repositories. Archived releases provide a permanent, citable record of each published version.
+            Read and contribute through the public repositories. Archived releases provide a permanent, citable record of each published version. <a className="projectRepoMetaLink" href="/rss.xml">Subscribe to the research RSS feed.</a>
           </p>
           {publicationSeries.map((series) => {
             const entries = ordered.filter((publication) => publication.series === series);
@@ -117,7 +97,7 @@ export default function PublicationsPage() {
           })}
         </div>
       </main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
     </>
   );
 }

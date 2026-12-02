@@ -2,6 +2,9 @@
 import { ArrowUpRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import { manifest } from "@/content/manifest";
+import { pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
+
+export const metadata = pageMetadata("Independent civic technology and research", SITE_DESCRIPTION, "/");
 
 const homeSidebarLinks = [
   {
@@ -49,8 +52,8 @@ const homeSidebarLinks = [
   {
     title: "Our Trust",
     href: "/trust",
-    enabled: false,
-    external: true,
+    enabled: true,
+    external: false,
     kind: "topLevel" as const,
   },
 ];
@@ -65,6 +68,7 @@ export default function HomePage() {
       <main className="homeShell">
         <aside className="homeSidebar">
           <div className="homeSidebarCard">
+            <h1 className="institutionalHomeDescriptor">{SITE_DESCRIPTION}</h1>
             <p className="homeIntro">
               KNIT is an intervention layer that sits between citizens and
               formal institutions, designed to incrementally rewire how policy

@@ -10,6 +10,7 @@ export type ProjectLink = {
   };
   previewImage?: string;
   summaryHint?: string;
+  status: string;
 };
 
 export const projectLinks: ProjectLink[] = [
@@ -18,13 +19,14 @@ export const projectLinks: ProjectLink[] = [
     href: "https://openorder.knit.nz",
     enabled: true,
     external: true,
-    description: "Procedural search and civic Parliamentary infrastructure.",
+    description: "An open-source procedural search and reasoning tool for the New Zealand House of Representatives.",
+    status: "Live proof of concept",
     repo: {
       owner: "KNIT-NZ",
       name: "open-order",
     },
     previewImage: "/project-previews/open-order.png",
-    summaryHint: "Launched April 2026",
+    summaryHint: "Public prototype since April 2026",
   },
   {
     title: "Authority-Aware AI",
@@ -32,6 +34,7 @@ export const projectLinks: ProjectLink[] = [
     enabled: true,
     external: false,
     description: "Open specifications and verification infrastructure for AI systems reasoning over institutional authority.",
+    status: "Specification published · Conformance Suite planned",
     repo: {
       owner: "KNIT-NZ",
       name: "authority-aware-ai",
@@ -44,6 +47,7 @@ export const projectLinks: ProjectLink[] = [
     enabled: false,
     external: true,
     description: "Integrated policy mapping infrastructure.",
+    status: "Planned",
   },
   {
     title: "Liquid Policy Shop",
@@ -51,6 +55,7 @@ export const projectLinks: ProjectLink[] = [
     enabled: false,
     external: true,
     description:
-      "Public, blockchain-backed platform for the collaborative development, refinement, and critique of laws and policies.",
+      "Public infrastructure for the collaborative development, refinement and critique of laws and policies, with attributable contributions and a verifiable record of every revision.",
+    status: "Planned",
   },
 ];

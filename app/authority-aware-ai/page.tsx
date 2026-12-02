@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
@@ -7,11 +7,7 @@ import { publicationsForProject, publicationHref, publicationDoiUrl } from "@/co
 
 const description = "Open specifications and verification infrastructure for AI systems reasoning over institutional authority.";
 
-export const metadata: Metadata = {
-  title: "Authority-Aware AI",
-  description,
-  alternates: { canonical: "https://www.knit.nz/authority-aware-ai" },
-};
+export const metadata = pageMetadata("Authority-Aware AI", description, "/authority-aware-ai");
 
 export default function AuthorityAwareAiPage() {
   const related = publicationsForProject("/authority-aware-ai");

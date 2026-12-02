@@ -1339,3 +1339,23 @@ button {
   .institutionalNav { gap: 4px 12px; font-size: 12px; }
   .publicationCard { scroll-margin-top: 16px; }
 }
+
+/* KNIT-INST-02: institutional identity and discovery, using existing tokens. */
+.institutionalHomeDescriptor { margin: 0 0 14px; font: 600 14px/1.5 var(--sans); color: var(--text); }
+.institutionalStatus { font: 600 12px/1.5 var(--sans); margin: 0 0 8px; color: var(--muted); }
+.institutionalFooter { border-top: 1px solid var(--line); padding: 26px 20px 34px; font: 13px/1.5 var(--sans); color: var(--muted); }
+.institutionalFooterInner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.institutionalFooterBrand { font: 600 17px/1.2 var(--sans); color: var(--text); }
+.institutionalFooter p { margin: 6px 0 0; }
+.institutionalFooterLinks { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 18px; max-width: 540px; overflow-wrap: anywhere; }
+.institutionalFooter a:hover { text-decoration: underline; }
+.publicationIdentifier { overflow-wrap: anywhere; }
+.citationCopy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 18px; font: 13px/1.5 var(--sans); }
+.citationCopy button { border: 1px solid var(--line-strong); background: var(--paper); color: var(--text); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.institutionalFooter a:focus-visible, .institutionalNav a:focus-visible, .projectPageCard a:focus-visible, .citationCopy button:focus-visible, .projectRail a:focus-visible { outline: 2px solid #6f4e80; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .institutionalFooter { padding-left: 16px; padding-right: 16px; }
+  .institutionalNav { gap: 2px 10px; }
+  .institutionalNav a { padding: 4px 0; }
+  .institutionalFooterLinks { max-width: 100%; }
+}

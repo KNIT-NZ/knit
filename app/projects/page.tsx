@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ArrowUpRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import InstitutionalNav from "@/components/InstitutionalNav";
 import ProjectRepoDisclosure from "@/components/ProjectRepoDisclosure";
 import { projectLinks } from "@/content/projects";
 
-export const metadata: Metadata = {
-  title: "Projects",
-};
+export const metadata = pageMetadata("Projects", "KNIT’s civic technology projects, published specifications and planned democratic infrastructure.", "/projects");
 
 export default function ProjectsPage() {
   return (
@@ -53,6 +51,7 @@ export default function ProjectsPage() {
                       </a>
                     </div>
 
+                    <div className="institutionalStatus">{item.status}</div>
                     {item.description ? <p>{item.description}</p> : null}
 
                     {item.repo ? (
@@ -69,6 +68,7 @@ export default function ProjectsPage() {
                     <div className="projectPageCardTop">
                       <h2>{item.title}</h2>
                     </div>
+                    <div className="institutionalStatus">{item.status}</div>
                     {item.description ? <p>{item.description}</p> : null}
                   </div>
                 )}
