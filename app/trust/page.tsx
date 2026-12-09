@@ -1,9 +1,9 @@
 import Link from "next/link";
 import TopBar from "@/components/TopBar";
 import InstitutionalNav from "@/components/InstitutionalNav";
-import { CONTACT_EMAIL, FOUNDER_ID, pageMetadata } from "@/lib/site";
+import { CONTACT_EMAIL, FOUNDER_ID, TRUST_LEGAL_NAME, TRUST_INCORPORATION_NUMBER, TRUST_NZBN, TRUST_REGISTER_URL, pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Our Trust", "KNIT’s establishment, founder, governance, independence and funding in Aotearoa New Zealand.", "/trust");
+export const metadata = pageMetadata("Our Trust", "KNIT’s incorporation, charitable registration status, founder, governance, independence and funding in Aotearoa New Zealand.", "/trust");
 
 export default function TrustPage() {
   return (
@@ -17,7 +17,10 @@ export default function TrustPage() {
           <div className="projectPageList">
             <section className="projectPageCardShell"><div className="projectPageCard institutionalProjectCopy">
               <h2>Legal status</h2>
-              <p>Knit Aotearoa Charitable Trust is in its establishment phase. An application for incorporation has been made. No application to register as a charity has yet been made; KNIT does not claim registered charity status.</p>
+              <p>{TRUST_LEGAL_NAME} was incorporated in New Zealand on 9 December 2026 under the Charitable Trusts Act 1957.</p>
+              <p>Incorporation number: {TRUST_INCORPORATION_NUMBER}<br />NZBN: {TRUST_NZBN}</p>
+              <p>The Trust’s application for registration under the Charities Act 2005 has been submitted and is awaiting determination. KNIT is not yet a registered charity.</p>
+              <div className="publicationLinks"><a className="projectRepoMetaLink" href={TRUST_REGISTER_URL}>Companies Office record</a></div>
             </div></section>
             <section className="projectPageCardShell"><div className="projectPageCard institutionalProjectCopy">
               <h2>Founder</h2>
@@ -28,8 +31,8 @@ export default function TrustPage() {
             </div></section>
             <section className="projectPageCardShell"><div className="projectPageCard institutionalProjectCopy">
               <h2>Governance</h2>
-              <p>KNIT is in its establishment phase, with Brendan McBryde as its founding trustee.</p>
-              <p>During its first year of establishment, the Trust intends to establish a board of at least three trustees, including at least two independent trustees and an independent majority, with independent chairing. Its governance arrangements are designed to distinguish the founding work from the institution’s long-term stewardship.</p>
+              <p>KNIT is in its establishment phase, with Brendan McBryde as its sole founding trustee, as expressly permitted by its Trust Deed.</p>
+              <p>The Trust Deed requires reasonable, documented steps to establish a board of at least three trustees, including at least two independent trustees and an independent majority, before the end of the Establishment Period, which ends no later than the first anniversary of execution and delivery of the deed. The Established Board must appoint an independent chairperson. These arrangements distinguish the founding work from the institution’s long-term stewardship.</p>
             </div></section>
             <section className="projectPageCardShell"><div className="projectPageCard institutionalProjectCopy">
               <h2>Independence</h2>
