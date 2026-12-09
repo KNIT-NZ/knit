@@ -38,7 +38,7 @@ export default function AuthorityAwareAiPage() {
                     <p>{publication.status} · Version {publication.version}</p>
                     <div className="publicationLinks">
                       <a href={publication.versionedTextUrl} className="projectRepoMetaLink">Read on GitHub <ArrowUpRight size={13} /></a>
-                      <a href={publication.repositoryUrl} className="projectRepoMetaLink">Repository and discussion <ArrowUpRight size={13} /></a>
+                      {publication.repositoryUrl && <a href={publication.repositoryUrl} className="projectRepoMetaLink">Repository and discussion <ArrowUpRight size={13} /></a>}
                       <a href={publicationDoiUrl(publication)} className="projectRepoMetaLink">Archived publication <ArrowUpRight size={13} /></a>
                     </div>
                   </div>

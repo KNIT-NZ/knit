@@ -1,4 +1,5 @@
 export const publicationSeries = [
+  "KNIT Research Papers",
   "KNIT Working Drafts",
   "KNIT Working Papers",
   "KNIT Technical Reports",
@@ -22,16 +23,34 @@ export type Publication = {
   datePublished: string;
   version: string;
   status: string;
-  reviewStatus: string;
+  reviewStatus?: string;
+  kind?: "research-paper";
+  institution?: string;
   doi: string;
-  repositoryUrl: string;
+  repositoryUrl?: string;
   versionedTextUrl: string;
-  contributionUrl: string;
-  licence: { label: string; url: string };
-  project: { title: string; href: string };
+  contributionUrl?: string;
+  licence?: { label: string; url: string };
+  project?: { title: string; href: string };
 };
 
 export const publications: readonly Publication[] = [
+  {
+    slug: "research-004",
+    identifier: "KNIT Research Paper 004",
+    series: "KNIT Research Papers",
+    title: "Assuring Institutional Listening: From Computational Performance to Policy Consideration in AI-Assisted Public Consultation",
+    summary: "Research on the assurance of AI-assisted public consultation, examining the relationship between computational performance and the consideration of public submissions in policy decisions.",
+    authors: [{"name": "Brendan McBryde", "affiliation": "KNIT", "orcid": "0009-0004-0425-7214"}],
+    datePublished: "2026-12-09",
+    version: "1.0",
+    status: "Published research paper",
+    kind: "research-paper",
+    institution: "KNIT Aotearoa Charitable Trust",
+    doi: "10.5281/zenodo.25026109",
+    versionedTextUrl: "https://zenodo.org/records/25026109",
+    licence: {"label": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+  },
   {
     slug: "wd-0000",
     identifier: "KNIT WD-0000",
@@ -70,7 +89,7 @@ export function publicationHref(publication: Publication): string {
 }
 
 export function publicationsForProject(href: string): Publication[] {
-  return publications.filter((publication) => publication.project.href === href);
+  return publications.filter((publication) => publication.project?.href === href);
 }
 
 export function publicationTitle(publication: Publication): string {
@@ -79,5 +98,8 @@ export function publicationTitle(publication: Publication): string {
 
 export function publicationCitation(publication: Publication): string {
   const authors = publication.authors.map((author) => author.name).join("; ");
+  if (publication.kind === "research-paper") {
+    return `${authors} (${publication.datePublished.slice(0, 4)}). ${publication.title}. ${publication.identifier}, v${publication.version}. ${publication.institution ?? "KNIT"}. ${publicationDoiUrl(publication)}`;
+  }
   return `${authors} (${publication.datePublished.slice(0, 4)}). ${publicationTitle(publication)} (Version ${publication.version}). KNIT. ${publicationDoiUrl(publication)}`;
 }

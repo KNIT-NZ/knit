@@ -3,9 +3,9 @@ import { ORGANISATION_ID, siteUrl } from "@/lib/site";
 
 export function publicationStructuredData(publication: Publication) {
   return {
-    "@type": "TechArticle",
+    "@type": publication.kind === "research-paper" ? "ScholarlyArticle" : "TechArticle",
     "@id": publicationDoiUrl(publication),
-    headline: publicationTitle(publication),
+    headline: publication.kind === "research-paper" ? publication.title : publicationTitle(publication),
     description: publication.summary,
     identifier: publication.doi,
     version: publication.version,
@@ -21,6 +21,6 @@ export function publicationStructuredData(publication: Publication) {
     url: siteUrl(publicationHref(publication)),
     sameAs: publicationDoiUrl(publication),
     mainEntityOfPage: siteUrl(publicationHref(publication)),
-    license: publication.licence.url,
+    ...(publication.licence ? { license: publication.licence.url } : {}),
   };
 }

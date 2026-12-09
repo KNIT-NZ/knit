@@ -36,20 +36,26 @@ export default async function PublicationPage({ params }: Props) {
           <p className="standardLead">{publication.summary}</p>
           <section className="projectPageCardShell"><div className="projectPageCard institutionalProjectCopy">
             <h2>Publication details</h2>
-            <p>{publication.reviewStatus}</p>
+            {publication.reviewStatus && <p>{publication.reviewStatus}</p>}
             <p>DOI: <a className="projectRepoMetaLink publicationIdentifier" href={doi}>{publication.doi}</a></p>
-            <p>Licence: <a className="projectRepoMetaLink" href={publication.licence.url}>{publication.licence.label}</a></p>
+            {publication.licence && <p>Licence: <a className="projectRepoMetaLink" href={publication.licence.url}>{publication.licence.label}</a></p>}
             <div className="publicationLinks">
-              <a className="projectRepoMetaLink" href={publication.versionedTextUrl}>Read on GitHub</a>
-              <a className="projectRepoMetaLink" href={publication.repositoryUrl}>Repository and discussion</a>
-              <a className="projectRepoMetaLink" href={publication.contributionUrl}>How to contribute</a>
-              <a className="projectRepoMetaLink" href={doi}>Archived publication</a>
+              {publication.kind === "research-paper" ? (
+                <a className="projectRepoMetaLink" href={publication.versionedTextUrl}>Read paper on Zenodo</a>
+              ) : (
+                <>
+                  <a className="projectRepoMetaLink" href={publication.versionedTextUrl}>Read on GitHub</a>
+                  {publication.repositoryUrl && <a className="projectRepoMetaLink" href={publication.repositoryUrl}>Repository and discussion</a>}
+                  {publication.contributionUrl && <a className="projectRepoMetaLink" href={publication.contributionUrl}>How to contribute</a>}
+                  <a className="projectRepoMetaLink" href={doi}>Archived publication</a>
+                </>
+              )}
             </div>
             <h2>Suggested citation</h2>
             <p className="publicationIdentifier">{citation}</p>
             <CopyCitation citation={citation} />
             <p><a className="projectRepoMetaLink" href={`${publicationHref(publication)}/citation.bib`} download>Download BibTeX citation</a></p>
-            <p>Related project: <Link href={publication.project.href} className="projectRepoMetaLink">{publication.project.title}</Link></p>
+            {publication.project && <p>Related project: <Link href={publication.project.href} className="projectRepoMetaLink">{publication.project.title}</Link></p>}
           </div></section>
         </div>
       </main>

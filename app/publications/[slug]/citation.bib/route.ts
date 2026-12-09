@@ -21,8 +21,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const body = [
     `@techreport{knit-${publication.slug},`,
     `  author = {${publication.authors.map((author) => bib(author.name)).join(" and ")}},`,
-    `  title = {${bib(publicationTitle(publication))}},`,
-    `  institution = {KNIT},`,
+    `  title = {${bib(publication.kind === "research-paper" ? publication.title : publicationTitle(publication))}},`,
+    `  institution = {${bib(publication.institution ?? "KNIT")}},`,
     `  year = {${publication.datePublished.slice(0, 4)}},`,
     `  number = {${bib(publication.identifier)}},`,
     `  note = {Version ${bib(publication.version)}; ${bib(publication.status)}},`,
