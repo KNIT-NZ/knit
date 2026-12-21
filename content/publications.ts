@@ -36,6 +36,23 @@ export type Publication = {
 
 export const publications: readonly Publication[] = [
   {
+    slug: "research-005",
+    identifier: "KNIT Research Paper 005",
+    series: "KNIT Research Papers",
+    title: "When Reasons Change: Historical Fidelity and AI-Assisted Policy Reassessment",
+    summary: "An empirical study of whether generative AI preserves the scope of historical policy judgements when recovering institutional reasons and applying them to successor decisions. Using New Zealand’s first emissions budgets, it examines how a misrepresented historical reason can persist in later advice even when core procedural safeguards are preserved.",
+    authors: [{"name": "Brendan McBryde", "affiliation": "KNIT", "orcid": "0009-0004-0425-7214"}],
+    datePublished: "2026-12-20",
+    version: "1.0",
+    status: "Published research paper",
+    reviewStatus: "Independent research paper; not peer reviewed",
+    kind: "research-paper",
+    institution: "KNIT Aotearoa Charitable Trust",
+    doi: "10.5281/zenodo.25465072",
+    versionedTextUrl: "https://zenodo.org/records/25465072",
+    licence: {"label": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+  },
+  {
     slug: "research-004",
     identifier: "KNIT Research Paper 004",
     series: "KNIT Research Papers",
